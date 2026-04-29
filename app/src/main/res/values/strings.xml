@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">usmanmartbuyer</string>
+    <string name="enter_user_name">Enter User Name</string>
+    <string name="default_web_client_id">259877963265-hm8rvuvfgr55snobqm02pmh6tq3c0hfj.apps.googleusercontent.com</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <!-- images links for categories -->
+    <string name="ElectronicsImageLink">https://res.cloudinary.com/dyfjjuzkv/image/upload/v1772867723/electronics_gzq9ic.png</string>
+    <string name="ClothingImageLink">https://res.cloudinary.com/dyfjjuzkv/image/upload/v1772867723/fashion_px9ypt.png</string>
+    <string name="HomeAndKitchen">https://res.cloudinary.com/dyfjjuzkv/image/upload/v1776421408/home_kitchen_ogvvs4.png</string>
+    <string name="BeautyAndPersonalCareImageLink">https://res.cloudinary.com/dyfjjuzkv/image/upload/v1776421409/beauty_personalcare_eyjgq0.png</string>
+    <string name="SportsImageLink">https://res.cloudinary.com/dyfjjuzkv/image/upload/v1772867723/suports_he1f8k.png</string>
+    <string name="BooksImageLink">https://res.cloudinary.com/dyfjjuzkv/image/upload/v1776421408/books_gdrlav.png</string>
+    <string name="ToysImageLink">https://res.cloudinary.com/dyfjjuzkv/image/upload/v1776421410/toysandgames_qh2oc1.png</string>
+    <string name="HealthImageLink">https://res.cloudinary.com/dyfjjuzkv/image/upload/v1776421407/health_xndpwo.png</string>
+    <string name="AutomotiveImageLink">https://res.cloudinary.com/dyfjjuzkv/image/upload/v1776421408/automotive_mv0geb.png</string>
+    <string name="GroceriesImageLink">https://res.cloudinary.com/dyfjjuzkv/image/upload/v1772867723/groceries_y0bmpt.png</string>
+
+</resources>
