@@ -23,13 +23,6 @@
             android:background="@drawable/round_corner_toolbar_bg"
             android:padding="10dp">
 
-            <ImageView
-                android:id="@+id/ivBackArrow"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:src="@drawable/back"
-                app:tint="@color/white" />
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -39,13 +32,6 @@
                 android:textColor="@color/white"
                 android:textSize="20sp"
                 android:textStyle="bold" />
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginStart="10dp"
-                android:src="@drawable/dots"
-                app:tint="@color/white"/>
 
         </LinearLayout>
 

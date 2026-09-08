@@ -3,7 +3,7 @@ package com.techtitans.usman.usmanmartbuyer.models;
 import java.io.Serializable;
 
 public class BuyerModel implements Serializable {
-    String buyerId,userName,email,password,address,profilePic,phone,city,postalCode;
+    String buyerId,userName,email,password,address,profilePic,phone,city,postalCode,fcmToken;
     long createdAt;
     int totalOrders;
     double totalPurchase;
@@ -118,5 +118,13 @@ public class BuyerModel implements Serializable {
 
     public void setPostalCode(String postalCode) {
         this.postalCode = postalCode;
+    }
+
+    public String getFcmToken() {
+        return fcmToken;
+    }
+
+    public void setFcmToken(String fcmToken) {
+        this.fcmToken = fcmToken;
     }
 }

@@ -11,42 +11,53 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
 import com.google.firestore.v1.FirestoreGrpc;
 import com.squareup.picasso.Picasso;
 import com.techtitans.usman.usmanmartbuyer.databinding.ActivityProductDetailsBinding;
+import com.techtitans.usman.usmanmartbuyer.databinding.DialogAddReviewBinding;
 import com.techtitans.usman.usmanmartbuyer.models.Product;
+import com.techtitans.usman.usmanmartbuyer.models.ReviewModel;
+import com.techtitans.usman.usmanmartbuyer.recyclerViewAdapters.ReviewAdapter;
 
+import java.util.List;
 import java.util.Objects;
 
 public class ProductDetailsActivity extends AppCompatActivity {
 
     ActivityProductDetailsBinding binding;
     FirebaseDatabase database;
-    FirebaseAuth auth;
     Product product;
+    String storeId;
+    ReviewAdapter reviewAdapter;
     int position =0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        database=FirebaseDatabase.getInstance("https://usmanmart-cce76-default-rtdb.firebaseio.com/");
+        database=FirebaseDatabase.getInstance();
         binding=ActivityProductDetailsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
         product=getIntent().getSerializableExtra("product",Product.class);
         setQuantityButtonAction();
         setToolbarItemAction();
@@ -63,16 +74,17 @@ public class ProductDetailsActivity extends AppCompatActivity {
         binding.indicator.setViewPager(binding.viewPagerProductDetailsPage);
         adapter.registerAdapterDataObserver(binding.indicator.getAdapterDataObserver());
         binding.indicator.setVisibility(View.VISIBLE);
-        loadStoreIcon(product.getSellerId());
+        loadStoreIcon();
+        setupReviewsRecyclerView();
     }
 
-    private void loadStoreIcon(String sellerId) {
-        database.getReference().child("sellers").child(sellerId).child("storeId").addValueEventListener(new ValueEventListener() {
+    private void loadStoreIcon() {
+        database.getReference().child("sellers").child(product.getSellerId()).child("storeId").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                String storeId=snapshot.getValue(String.class);
+                storeId=snapshot.getValue(String.class);
                 if(storeId!=null && !storeId.isEmpty())
-                    database.getReference().child("stores").child(storeId).child("storeLogo").addValueEventListener(new ValueEventListener() {
+                    database.getReference().child("stores").child(storeId).child("storeLogo").addListenerForSingleValueEvent(new ValueEventListener() {
                     @Override
                     public void onDataChange(@NonNull DataSnapshot snapshot) {
                         String logo=snapshot.getValue(String.class);
@@ -100,6 +112,9 @@ public class ProductDetailsActivity extends AppCompatActivity {
 
     private void setBottomMenuActions() {
         binding.btnChat.setOnClickListener(e->{
+            Intent intent=new Intent(this, ChatActivity.class);
+            intent.putExtra("storeId",storeId);
+            startActivity(intent);
         });
         binding.btnStore.setOnClickListener(e->{
             Intent intent=new Intent(this, StoreViewActivity.class);
@@ -188,4 +203,42 @@ public class ProductDetailsActivity extends AppCompatActivity {
         binding.tvHighlight3.setText(point[2]);
         binding.tvDiscription.setText(product.getProductDes());
     }
+
+    private void setupReviewsRecyclerView() {
+        reviewAdapter = new ReviewAdapter(this);
+        binding.rvReviews.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvReviews.setAdapter(reviewAdapter);
+        loadReviews();
+    }
+
+    private void loadReviews() {
+        CollectionReference reference = FirebaseFirestore.getInstance()
+                .collection("ProductReviews")
+                .document(product.getProductId())
+                .collection("reviews");
+
+        reference.orderBy("timestamp", Query.Direction.DESCENDING)
+                .get()
+                .addOnSuccessListener(querySnapshot -> {
+                    List<ReviewModel> reviews = querySnapshot.toObjects(ReviewModel.class);
+                    reviewAdapter.setReviews(reviews);
+
+                    if (reviews.isEmpty()) {
+                        binding.tvNoReviews.setVisibility(View.VISIBLE);
+                        binding.rvReviews.setVisibility(View.GONE);
+                    } else {
+                        binding.tvNoReviews.setVisibility(View.GONE);
+                        binding.rvReviews.setVisibility(View.VISIBLE);
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(
+                            this,
+                            "Failed to load reviews",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                });
+    }
+
+
 }

@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -18,6 +19,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthCredential;
@@ -26,6 +28,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.techtitans.usman.usmanmartbuyer.databinding.ActivitySignUpActvityBinding;
 import com.techtitans.usman.usmanmartbuyer.models.BuyerModel;
 
@@ -79,6 +82,14 @@ public class SignUpActvity extends AppCompatActivity {
                                 Toast.makeText(SignUpActvity.this, "SignUp Successfully", Toast.LENGTH_SHORT).show();
                                 Intent intent=new Intent(SignUpActvity.this, MainActivity.class);
                                 startActivity(intent);
+                                FirebaseMessaging.getInstance().getToken().addOnCompleteListener(new OnCompleteListener<String>() {
+                                    @Override
+                                    public void onComplete(@NonNull Task<String> task) {
+                                        if(!task.isSuccessful())
+                                            return;
+                                        storeToken(task.getResult());
+                                    }
+                                });
                                 finish();
                             }
                         });
@@ -129,32 +140,7 @@ public class SignUpActvity extends AppCompatActivity {
                             return;
                         }
 
-                        database.getReference()
-                                .child("buyers")
-                                .child(user.getUid())
-                                .get()
-                                .addOnSuccessListener(snapshot -> {
-
-                                    if (!snapshot.exists()) {
-                                        BuyerModel model = new BuyerModel();
-                                        model.setBuyerId(user.getUid());
-                                        model.setEmail(user.getEmail());
-                                        model.setUserName(user.getDisplayName());
-
-                                        database.getReference()
-                                                .child("buyers")
-                                                .child(user.getUid())
-                                                .setValue(model);
-                                        Intent intent = new Intent(SignUpActvity.this, MainActivity.class);
-                                        startActivity(intent);
-                                        finish();
-                                    }else{
-                                        dialog.dismiss();
-                                        Intent intent = new Intent(SignUpActvity.this, MainActivity.class);
-                                        startActivity(intent);
-                                        finish();
-                                    }
-                                });
+                        checkUserExist();
 
                     } else {
                         dialog.dismiss();
@@ -165,10 +151,53 @@ public class SignUpActvity extends AppCompatActivity {
                 });
     }
 
+    private void checkUserExist() {
+        FirebaseUser user=auth.getCurrentUser();
+        database.getReference()
+                .child("buyers")
+                .child(user.getUid())
+                .get()
+                .addOnSuccessListener(snapshot -> {
+
+                    if (!snapshot.exists()) {
+                        BuyerModel model = new BuyerModel();
+                        model.setBuyerId(user.getUid());
+                        model.setEmail(user.getEmail());
+                        model.setUserName(user.getDisplayName());
+
+                        database.getReference()
+                                .child("buyers")
+                                .child(user.getUid())
+                                .setValue(model);
+                        Intent intent = new Intent(SignUpActvity.this, MainActivity.class);
+                        startActivity(intent);
+                        finish();
+                    }else{
+                        dialog.dismiss();
+                        Intent intent = new Intent(SignUpActvity.this, MainActivity.class);
+                        startActivity(intent);
+                        finish();
+                    }
+
+                    FirebaseMessaging.getInstance().getToken().addOnCompleteListener(new OnCompleteListener<String>() {
+                        @Override
+                        public void onComplete(@NonNull Task<String> task) {
+                            if(!task.isSuccessful())
+                                return;
+                            storeToken(task.getResult());
+                        }
+                    });
+                });
+    }
+
     @SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
         finish();
         super.onBackPressed();
+    }
+
+    private void storeToken(String result) {
+        database.getReference().child("buyers").child(auth.getUid()).child("fcmToken").setValue(result);
     }
 }

@@ -19,6 +19,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.squareup.picasso.Picasso;
 import com.techtitans.usman.usmanmartbuyer.EditAddressActivity;
 import com.techtitans.usman.usmanmartbuyer.EditProfileActivity;
+import com.techtitans.usman.usmanmartbuyer.OrderDetailsActivity;
 import com.techtitans.usman.usmanmartbuyer.R;
 import com.techtitans.usman.usmanmartbuyer.databinding.FragmentAboutBinding;
 import com.techtitans.usman.usmanmartbuyer.models.BuyerModel;
@@ -42,6 +43,10 @@ public class AboutFragment extends Fragment {
         auth=FirebaseAuth.getInstance();
         addActionListeners();
         addUserDetails();
+        binding.totalOrdersView.setOnClickListener(e->{
+            Intent intent=new Intent(getContext(), OrderDetailsActivity.class);
+            getContext().startActivity(intent);
+        });
         return binding.getRoot();
     }
 

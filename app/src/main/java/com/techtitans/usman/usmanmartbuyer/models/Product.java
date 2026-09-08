@@ -11,7 +11,8 @@ public class Product implements Serializable {
     double price;
     int quantity;
     String mainImage;
-    float rating=5,sale=0;
+    float rating=5,totalRating=0,sale=0;
+    int reviewCount=0;
 
     public Product(){
 
@@ -171,5 +172,21 @@ public class Product implements Serializable {
 
     public void setSale(float sale) {
         this.sale = sale;
+    }
+
+    public int getReviewCount() {
+        return reviewCount;
+    }
+
+    public void setReviewCount(int reviewCount) {
+        this.reviewCount = reviewCount;
+    }
+
+    public float getTotalRating() {
+        return totalRating;
+    }
+
+    public void setTotalRating(float totalRating) {
+        this.totalRating = totalRating;
     }
 }

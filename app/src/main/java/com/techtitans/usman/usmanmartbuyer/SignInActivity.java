@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -17,12 +18,14 @@ import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.techtitans.usman.usmanmartbuyer.databinding.ActivitySignInBinding;
 import com.techtitans.usman.usmanmartbuyer.models.BuyerModel;
 
@@ -82,6 +85,15 @@ public class SignInActivity extends AppCompatActivity {
             auth.signInWithEmailAndPassword(email, pass)
                     .addOnSuccessListener(authResult -> {
                         dialog.dismiss();
+                        FirebaseMessaging.getInstance().getToken().addOnCompleteListener(new OnCompleteListener<String>() {
+                            @Override
+                            public void onComplete(@NonNull Task<String> task) {
+                                if(!task.isSuccessful())
+                                    return;
+                                storeToken(task.getResult());
+                            }
+                        });
+                        startActivity(new Intent(SignInActivity.this, MainActivity.class));
                         Toast.makeText(this, "SignIn successfully", Toast.LENGTH_SHORT).show();
                     })
                     .addOnFailureListener(e -> {
@@ -174,5 +186,16 @@ public class SignInActivity extends AppCompatActivity {
                     Toast.makeText(this, "SignIn Successfully", Toast.LENGTH_SHORT).show();
                     startActivity(new Intent(SignInActivity.this, MainActivity.class));
                 });
+        FirebaseMessaging.getInstance().getToken().addOnCompleteListener(new OnCompleteListener<String>() {
+            @Override
+            public void onComplete(@NonNull Task<String> task) {
+                if(!task.isSuccessful())
+                    return;
+                storeToken(task.getResult());
+            }
+        });
+    }
+    private void storeToken(String result) {
+        database.getReference().child("buyers").child(auth.getUid()).child("fcmToken").setValue(result);
     }
 }
