@@ -5,95 +5,84 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/signup_background"
+    android:background="@color/md_theme_background"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context=".SignInActivity">
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/signup_background"
+            android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="40dp">
+            android:padding="32dp">
 
             <ImageView
                 android:id="@+id/imageView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="5dp"
-                android:padding="5dp"
-                app:srcCompat="@drawable/transparent_logo" />
+                android:layout_width="220dp"
+                android:layout_height="100dp"
+                android:layout_marginBottom="16dp"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/transparent_logo"
+                android:contentDescription="UsmanMart Logo"/>
 
             <EditText
                 android:id="@+id/etEmail"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="50dp"
+                android:layout_marginTop="12dp"
                 android:background="@drawable/singup_tv_bg"
-                android:textColor="#212121"
-                android:textColorHint="#757575"
-                android:ems="10"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_tertiary"
                 android:hint="Enter your Email"
                 android:inputType="textEmailAddress"
-                android:paddingStart="10dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="10dp"
-                android:paddingBottom="5dp" />
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textSize="14sp" />
 
             <EditText
                 android:id="@+id/etPassword"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="50dp"
+                android:layout_marginTop="12dp"
                 android:background="@drawable/singup_tv_bg"
-                android:textColor="#212121"
-                android:textColorHint="#757575"
-                android:ems="10"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_tertiary"
                 android:hint="Enter your password"
                 android:inputType="textPassword"
-                android:paddingStart="10dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="10dp"
-                android:paddingBottom="5dp" />
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textSize="14sp" />
 
             <Button
                 android:id="@+id/btnSignIn"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
                 android:background="@drawable/singup_button_bg"
-                android:textColor="#FFFFFF"
-                android:paddingStart="10dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="10dp"
-                android:paddingBottom="5dp"
+                android:textColor="@color/white"
                 android:text="Login"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textSize="16sp"
+                android:fontFamily="sans-serif-medium" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="16dp"
                 android:orientation="horizontal"
-                android:paddingStart="10dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="10dp"
-                android:paddingBottom="5dp">
+                android:gravity="center_vertical">
 
                 <TextView
                     android:id="@+id/textView2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:textColor="#212121"
-                    android:padding="3dp"
+                    android:layout_marginEnd="6dp"
+                    android:textColor="@color/text_secondary"
                     android:text="Don't have an account?"
                     android:textSize="14sp" />
 
@@ -101,46 +90,46 @@
                     android:id="@+id/tv_signUp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:padding="3dp"
-                    android:text="SignUP"
-                    android:textColor="#1565C0"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:text="Sign Up"
+                    android:textColor="@color/md_theme_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" />
             </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="20dp"
+                android:background="#E2E8F0"/>
 
             <Button
                 android:id="@+id/btnGoogle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="50dp"
                 android:background="@drawable/btn_google_bg"
                 android:backgroundTint="@null"
                 android:textColor="@color/white"
-                android:paddingStart="10dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="10dp"
-                android:paddingBottom="5dp"
                 android:text="Continue with Google"
-                android:drawableLeft="@drawable/google" />
+                android:drawableLeft="@drawable/google"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"/>
 
             <Button
                 android:id="@+id/btn_facebook"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_height="50dp"
+                android:layout_marginTop="12dp"
                 android:background="@drawable/singup_button_bg"
                 android:drawableLeft="@drawable/facebook"
                 android:drawableTint="@color/white"
-                android:paddingStart="10dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="10dp"
-                android:paddingBottom="5dp"
-                android:text="Continue with facebook"/>
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/white"
+                android:text="Continue with Facebook"/>
 
         </LinearLayout>
 
     </ScrollView>
-
 
 </LinearLayout>

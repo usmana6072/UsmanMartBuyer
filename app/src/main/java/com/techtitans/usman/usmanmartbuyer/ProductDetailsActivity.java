@@ -57,6 +57,11 @@ public class ProductDetailsActivity extends AppCompatActivity {
         database=FirebaseDatabase.getInstance();
         binding=ActivityProductDetailsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         product=getIntent().getSerializableExtra("product",Product.class);
         setQuantityButtonAction();

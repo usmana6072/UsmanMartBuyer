@@ -40,6 +40,11 @@ public class CheckOutActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding=ActivityCheckOutBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
         product=getIntent().getSerializableExtra("product", Product.class);
         database.getReference().child("buyers").child(auth.getUid()).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override

@@ -23,6 +23,14 @@
           }
         },
         {
+          "client_id": "259877963265-lp572k775jjo6sgvi5edhsehqlvmpuh8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.techtitans.usman.usmanmart",
+            "certificate_hash": "b64bbe6e60fc81afa5604cffd14fb4aa944b8681"
+          }
+        },
+        {
           "client_id": "259877963265-5urn9c41mvgqsle1ojeoufsa5v2ehifu.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -57,6 +65,14 @@
           "android_info": {
             "package_name": "com.techtitans.usman.usmanmartbuyer",
             "certificate_hash": "3632e35c8aed70354b792302b2b8d6bd0f4d9267"
+          }
+        },
+        {
+          "client_id": "259877963265-pl54rnfjbjftun50d29e306n2snnmhpu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.techtitans.usman.usmanmartbuyer",
+            "certificate_hash": "b64bbe6e60fc81afa5604cffd14fb4aa944b8681"
           }
         },
         {

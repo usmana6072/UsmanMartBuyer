@@ -1,6 +1,7 @@
 package com.techtitans.usman.usmanmartbuyer;
 
 import android.content.Intent;
+import androidx.core.graphics.Insets;
 import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.View;
@@ -9,6 +10,8 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -48,6 +51,11 @@ public class StoreViewActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding = ActivityStoreViewBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         database = FirebaseDatabase.getInstance();
         sellerId = getIntent().getStringExtra("sellerId");

@@ -60,6 +60,23 @@ public class ChatActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding=ActivityChatBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            int bottomPadding = Math.max(systemBars.bottom, ime.bottom);
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, bottomPadding);
+
+            if (ime.bottom > 0 && messages.size() > 0) {
+                binding.recyclerMessages.post(() -> binding.recyclerMessages.scrollToPosition(messages.size() - 1));
+            }
+            return insets;
+        });
+
+        binding.etMessageInput.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus && messages.size() > 0) {
+                binding.recyclerMessages.postDelayed(() -> binding.recyclerMessages.scrollToPosition(messages.size() - 1), 200);
+            }
+        });
         receiverId=getIntent().getStringExtra("storeId");
         loadPageHeader();
         senderRoom=senderId+receiverId;
@@ -121,21 +138,57 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     private void sendMessage() {
-        String text=binding.etMessageInput.getText().toString();
-        binding.etMessageInput.setText("");
-        if(text.isEmpty())
-            return;
-        DatabaseReference reference=database.getReference().child("chats").child(senderRoom).push();
-        MessageModel message=new MessageModel(senderId,receiverId,text,new Date().getTime(),reference.getKey());
-        message.setSeen(true);
-        reference.setValue(message);
+    String text = binding.etMessageInput.getText().toString();
+    binding.etMessageInput.setText("");
+    if (text.isEmpty())
+        return;
 
-        DatabaseReference reference2=database.getReference().child("chats").child(receiverRoom).push();
-        message.setSeen(false);
-        reference2.setValue(message);
-        adapter.notifyDataSetChanged();
-        sendNotification(message,fcmToken);
-    }
+    DatabaseReference reference = database.getReference().child("chats").child(senderRoom).push();
+    MessageModel message = new MessageModel(senderId, receiverId, text, new Date().getTime(), reference.getKey());
+    message.setSeen(true);
+    reference.setValue(message);
+
+    DatabaseReference reference2 = database.getReference().child("chats").child(receiverRoom).push();
+    message.setSeen(false);
+    reference2.setValue(message);
+    adapter.notifyDataSetChanged();
+
+    // Fetch the token live on-demand to guarantee it's available and fresh!
+        database.getReference().child("stores").child(receiverId).child("sellerId")
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        if (!snapshot.exists()) {
+                            Log.w("ChatActivity", "stores/" + receiverId + "/sellerId NOT FOUND");
+                            return;
+                        }
+                        String sellerId = snapshot.getValue(String.class);
+                        Log.d("ChatActivity", "sellerId = " + sellerId);
+
+                        database.getReference().child("sellers").child(sellerId).child("fcmToken")
+                                .addListenerForSingleValueEvent(new ValueEventListener() {
+                                    @Override
+                                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                                        if (!snapshot.exists()) {
+                                            Log.w("ChatActivity", "sellers/" + sellerId + "/fcmToken NOT FOUND");
+                                            return;
+                                        }
+                                        Log.d("ChatActivity", "seller token found, sending push");
+                                        sendNotification(message, snapshot.getValue(String.class));
+                                    }
+
+                                    @Override
+                                    public void onCancelled(@NonNull DatabaseError error) {
+                                        Log.e("ChatActivity", "token read cancelled: " + error.getMessage());
+                                    }
+                                });
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Log.e("ChatActivity", "sellerId read cancelled: " + error.getMessage());
+                    }
+                });}
 
     private void loadPageHeader() {
         database.getReference().child("stores").child(receiverId).addListenerForSingleValueEvent(new ValueEventListener() {
@@ -161,7 +214,7 @@ public class ChatActivity extends AppCompatActivity {
             return;
         }
 
-        Data data = new Data(auth.getCurrentUser().getDisplayName(), model.getMessageText(),senderId);
+        Data data = new Data(auth.getCurrentUser().getDisplayName(), model.getMessageText(),senderId,receiverId);
         NotificationSender sender = new NotificationSender(fcm, data);
         String projectId = com.google.firebase.FirebaseApp.getInstance().getOptions().getProjectId();
 

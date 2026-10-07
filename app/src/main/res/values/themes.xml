@@ -2,7 +2,13 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.Usmanmartbuyer" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/md_theme_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/chat_avatar_bg</item>
+        <item name="colorSecondary">@color/md_theme_secondary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:statusBarColor">@color/md_theme_primary_dark</item>
+        <item name="android:windowBackground">@color/md_theme_background</item>
     </style>
 
     <style name="Theme.Usmanmartbuyer" parent="Base.Theme.Usmanmartbuyer" />

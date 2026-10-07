@@ -4,12 +4,14 @@ package com.techtitans.usman.usmanmartbuyer.helperclasses;
 public class Data {
     private String title;
     private String body;
-    private String senderId;
+    private String senderId; // The Buyer's ID
+    private String storeId;  // The Seller's Store ID
 
-    public Data(String title, String body, String senderId) {
+    public Data(String title, String body, String senderId, String storeId) {
         this.title = title;
         this.body = body;
         this.senderId = senderId;
+        this.storeId = storeId;
     }
 
     public String getTitle() {

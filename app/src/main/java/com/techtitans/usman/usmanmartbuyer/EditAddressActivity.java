@@ -27,6 +27,11 @@ public class EditAddressActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding=ActivityEditAddressBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
         binding.btnBack.setOnClickListener(e->{
             finish();
         });

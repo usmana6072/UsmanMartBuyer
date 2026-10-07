@@ -38,6 +38,11 @@ public class OrderDetailsActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding= ActivityOrderDetailsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
         adapter=new OrdersPageAdapter(orders,this);
         binding.recyclerViewOrders.setLayoutManager(new LinearLayoutManager(this));
         binding.recyclerViewOrders.setAdapter(adapter);

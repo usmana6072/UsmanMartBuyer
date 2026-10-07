@@ -41,6 +41,11 @@ public class EditProfileActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding=ActivityEditProfileBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
         database=FirebaseDatabase.getInstance();
         auth=FirebaseAuth.getInstance();
         user=getIntent().getSerializableExtra("user", BuyerModel.class);
